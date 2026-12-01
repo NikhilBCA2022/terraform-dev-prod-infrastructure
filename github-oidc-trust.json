@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::113903681860:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+        },
+        "StringLike": {
+          "token.actions.githubusercontent.com:sub": [
+            "repo:NikhilBCA2022@168650687/terraform-dev-prod-infrastructure@1479566079:ref:refs/heads/main",
+            "repo:NikhilBCA2022@168650687/terraform-dev-prod-infrastructure@1479566079:environment:terraform-apply"
+          ]
+        }
+      }
+    }
+  ]
+}
